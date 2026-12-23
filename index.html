@@ -930,6 +930,8 @@
           <input id="newPollInput" class="form-control" style="flex:1;min-width:170px;" placeholder="Thêm nội dung biểu quyết..." />
           <button type="button" class="btn btn-outline btn-sm" onclick="addNewPoll()">➕ Thêm</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnToggleLock" onclick="togglePollLock()">🔒 Chốt</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnTogglePublic" onclick="togglePollPublic()">🕶️ Kín</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnToggleRequireAtt" onclick="toggleRequireAtt()">🪪 Tự do vote</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="startPollTimer(30)">⏱️ 30s</button>
         </div>
 
@@ -964,11 +966,18 @@
         </div>
 
         <div class="row-wrap" style="justify-content:space-between;margin-top:18px;">
-          <span style="font-size:13px;color:var(--ink-muted);">Tổng số phiếu: <strong style="color:var(--navy);" id="vTotal">0</strong></span>
+          <div class="row-wrap">
+            <span style="font-size:13px;color:var(--ink-muted);">Tổng phiếu: <strong style="color:var(--navy);" id="vTotal">0</strong></span>
+            <span class="badge" id="pollVerdictBadge" style="display:none;">—</span>
+          </div>
           <div class="row-wrap">
             <button type="button" class="btn btn-outline btn-sm" onclick="exportVotesCSV()">⬇️ Xuất CSV</button>
             <button type="button" id="btnResetVotes" class="btn btn-outline btn-sm" onclick="resetVotes()">🔄 Làm mới phiếu</button>
           </div>
+        </div>
+        <div id="publicVotesBox" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">👁️ Danh sách biểu quyết công khai</div>
+          <div class="scroll-list" id="publicVotesList" style="max-height:160px;margin-top:0;"></div>
         </div>
       </section>
     </div>
@@ -1197,6 +1206,8 @@
         polls: DEFAULT_POLLS.slice(),
         activePollId: "p1",
         lockedPolls: {},
+        publicPolls: {},
+        requireAttForVote: false,
         pollTimerEnd: 0,
         votesByPoll: { p1: {}, p2: {}, p3: {} },
         docs: [],
@@ -1308,6 +1319,8 @@
           polls: Array.isArray(p.polls) && p.polls.length ? p.polls : DEFAULT_POLLS.slice(),
           activePollId: p.activePollId || "p1",
           lockedPolls: p.lockedPolls || {},
+          publicPolls: p.publicPolls || {},
+          requireAttForVote: !!p.requireAttForVote,
           pollTimerEnd: p.pollTimerEnd || 0,
           votesByPoll: p.votesByPoll || {},
           docs: Array.isArray(p.docs) ? p.docs : [],
@@ -1505,7 +1518,7 @@
           if (data.type === "ATTENDANCE" && data.payload) {
             upsertAttendance(data.payload);
           } else if (data.type === "VOTE" && data.payload) {
-            applyVote(data.payload.pollId, data.payload.clientId, data.payload.choice);
+            applyVote(data.payload.pollId, data.payload.clientId, data.payload.choice, data.payload.voterName);
           } else if (data.type === "HAND_TOGGLE" && data.payload) {
             applyHandToggle(data.payload);
           } else if (data.type === "COMMENT_ADD" && data.payload) {
@@ -1899,17 +1912,22 @@
       sel.value = currentVal;
     }
 
-    function applyVote(pollId, voterId, choice) {
+    function applyVote(pollId, voterId, choice, voterName) {
       if (state.lockedPolls[pollId]) return;
       if (!["yes", "no", "other"].includes(choice)) return;
       if (!state.votesByPoll[pollId]) state.votesByPoll[pollId] = {};
-      state.votesByPoll[pollId][voterId] = choice;
+      const att = state.attendees.find(a => a.clientId === voterId);
+      const name = voterName || (att && att.name) || "Đại biểu";
+      state.votesByPoll[pollId][voterId] = { choice, name };
     }
 
     function countVotes(pollId) {
       const map = state.votesByPoll[pollId] || {};
       const res = { yes: 0, no: 0, other: 0 };
-      Object.values(map).forEach(v => { if (res[v] !== undefined) res[v] += 1; });
+      Object.values(map).forEach(v => {
+        const ch = typeof v === "string" ? v : v.choice;
+        if (res[ch] !== undefined) res[ch] += 1;
+      });
       return res;
     }
 
@@ -1948,9 +1966,29 @@
       showToast(state.lockedPolls[pollId] ? "Đã chốt phiếu biểu quyết!" : "Đã mở lại biểu quyết!");
     }
 
+    function togglePollPublic() {
+      if (rtcMode === "client") return;
+      const pollId = document.getElementById("pollSelect").value;
+      state.publicPolls[pollId] = !state.publicPolls[pollId];
+      saveState();
+      renderAll();
+      broadcastSync();
+      showToast(state.publicPolls[pollId] ? "Đã bật Biểu quyết Công khai!" : "Đã chuyển sang Bỏ phiếu kín!");
+    }
+
+    function toggleRequireAtt() {
+      if (rtcMode === "client") return;
+      state.requireAttForVote = !state.requireAttForVote;
+      saveState();
+      renderAll();
+      broadcastSync();
+      showToast(state.requireAttForVote ? "Bắt buộc Điểm danh mới được Biểu quyết!" : "Cho phép biểu quyết tự do!");
+    }
+
     function renderVotes() {
       const key = document.getElementById("pollSelect").value || state.activePollId;
       const isLocked = !!state.lockedPolls[key];
+      const isPublic = !!(state.publicPolls && state.publicPolls[key]);
       const v = countVotes(key);
       const total = v.yes + v.no + v.other;
       const pct = (n) => total ? Math.round((n / total) * 100) : 0;
@@ -1963,10 +2001,45 @@
       document.getElementById("vOtherBar").style.width = pct(v.other) + "%";
       document.getElementById("vTotal").textContent = total;
 
+      // Pass/Fail threshold based on present attendees (or total votes if no attendance yet)
+      const presentCount = state.attendees.filter(a => a.status === "Có mặt").length;
+      const base = presentCount > 0 ? presentCount : total;
+      const verdictEl = document.getElementById("pollVerdictBadge");
+      if (total > 0 && base > 0) {
+        const passed = v.yes > base / 2;
+        verdictEl.style.display = "inline-flex";
+        verdictEl.className = "badge " + (passed ? "emerald" : "red");
+        verdictEl.textContent = passed ? `✅ Đạt (${v.yes}/${base})` : `❌ Chưa đạt (${v.yes}/${base})`;
+      } else {
+        verdictEl.style.display = "none";
+      }
+
       document.getElementById("pollLockedBadge").style.display = isLocked ? "inline-flex" : "none";
       document.getElementById("btnToggleLock").textContent = isLocked ? "🔓 Mở khóa" : "🔒 Chốt";
+      document.getElementById("btnTogglePublic").textContent = isPublic ? "👁️ Công khai" : "🕶️ Kín";
+      document.getElementById("btnToggleRequireAtt").textContent = state.requireAttForVote ? "🪪 Cần điểm danh" : "🪪 Tự do vote";
 
-      const myChoice = (state.votesByPoll[key] || {})[CLIENT_ID];
+      // Public voter list
+      const pubBox = document.getElementById("publicVotesBox");
+      const pubList = document.getElementById("publicVotesList");
+      if (isPublic) {
+        pubBox.style.display = "block";
+        const entries = Object.values(state.votesByPoll[key] || {});
+        const labelMap = { yes: "👍 Tán thành", no: "👎 Không", other: "💬 Ý kiến khác" };
+        const badgeMap = { yes: "emerald", no: "red", other: "amber" };
+        pubList.innerHTML = entries.length
+          ? entries.map(item => {
+              const ch = typeof item === "string" ? item : item.choice;
+              const nm = typeof item === "string" ? "Đại biểu" : (item.name || "Đại biểu");
+              return `<div class="list-row"><strong>${escapeHtml(nm)}</strong><span class="badge ${badgeMap[ch] || ""}">${labelMap[ch] || ch}</span></div>`;
+            }).join("")
+          : `<div style="font-size:12px;color:var(--ink-muted);">Chưa có phiếu nào.</div>`;
+      } else {
+        pubBox.style.display = "none";
+      }
+
+      const rawMy = (state.votesByPoll[key] || {})[CLIENT_ID];
+      const myChoice = typeof rawMy === "string" ? rawMy : (rawMy && rawMy.choice);
       ["btnVoteYes", "btnVoteNo", "btnVoteOther"].forEach(id => {
         document.getElementById(id).disabled = isLocked;
       });
@@ -1974,7 +2047,7 @@
       document.getElementById("btnVoteNo").classList.toggle("vote-btn-active", myChoice === "no");
       document.getElementById("btnVoteOther").classList.toggle("vote-btn-active", myChoice === "other");
 
-      // Sync Presentation Overlay if open
+      // Sync Presentation Overlay
       const pollObj = state.polls.find(p => p.id === key);
       document.getElementById("presentPollTitle").textContent = (isLocked ? "🔒 " : "") + (pollObj ? pollObj.title : "—");
       document.getElementById("pYesLbl").textContent = `${v.yes} (${pct(v.yes)}%)`;
@@ -1990,13 +2063,22 @@
       const pollId = document.getElementById("pollSelect").value;
       if (state.lockedPolls[pollId]) { showToast("Nội dung này đã được chủ tọa chốt phiếu."); return; }
 
+      const myAtt = state.attendees.find(a => a.clientId === CLIENT_ID);
+      if (state.requireAttForVote && !myAtt) {
+        showToast("Vui lòng Điểm danh trước khi biểu quyết!");
+        jumpToSection("secAtt");
+        return;
+      }
+
+      const voterName = (myAtt && myAtt.name) || getMyProfile().name || "Đại biểu";
+
       if (rtcMode === "client") {
         if (!clientConn || !clientConn.open) { showToast("Chưa kết nối được với máy Host!"); return; }
-        clientConn.send({ type: "VOTE", payload: { pollId, clientId: CLIENT_ID, choice } });
+        clientConn.send({ type: "VOTE", payload: { pollId, clientId: CLIENT_ID, choice, voterName } });
         haptic();
         showToast("Đã gửi phiếu biểu quyết tới Host!");
       } else {
-        applyVote(pollId, CLIENT_ID, choice);
+        applyVote(pollId, CLIENT_ID, choice, voterName);
         saveState();
         renderVotes();
         broadcastSync();
