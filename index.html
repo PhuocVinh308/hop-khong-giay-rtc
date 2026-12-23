@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Họp Không Giấy • Xã Đoàn Song Phú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --navy: #071A34;
+      --blue: #005BAC;
+      --blue-hover: #00498A;
+      --blue-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(7, 26, 52, 0.10);
+      --shadow-hero: 0 20px 45px -15px rgba(7, 26, 52, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 26, 52, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 12px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38BDF8 0%, #005BAC 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94A3B8;
+      flex-shrink: 0;
+    }
+    .dot.online { background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
+    .dot.connecting { background: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22); }
+    .dot.offline { background: #EF4444; }
+
+    /* Hero */
+    .hero {
+      margin-top: 18px;
+      background: radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.22), transparent 45%),
+                  linear-gradient(135deg, var(--navy) 0%, #0B366B 60%, var(--blue) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #7DD3FC;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #CBE7FF;
+      margin-top: 8px;
+      max-width: 680px;
+    }
+
+    /* Cards & Layout */
+    .section { margin-top: 20px; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-main { grid-template-columns: 1.05fr 1.15fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-top: 6px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .badge.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .badge.red { background: var(--red-soft); color: var(--red); }
+
+    /* RTC Room Card */
+    .rtc-card {
+      border: 1.5px solid #BFDBFE;
+      background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
+    }
+
+    .rtc-layout {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .rtc-info { flex: 1; min-width: 260px; }
+
+    .qr-box {
+      width: 138px;
+      height: 138px;
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--blue);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rtc-metrics {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .metric-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .metric-chip strong { color: var(--navy); }
+
+    /* Form Controls & Buttons */
+    .form-group { margin-bottom: 12px; }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 91, 172, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #B91C1C; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    .row-wrap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Documents & PDF Sharing */
+    .doc-upload-panel {
+      background: var(--surface-subtle);
+      border: 1px dashed #93C5FD;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .doc-item:hover { border-color: #BFDBFE; }
+    .doc-item:last-child { margin-bottom: 0; }
+
+    .doc-title { font-weight: 700; font-size: 13.5px; color: var(--navy); word-break: break-word; }
+    .doc-meta { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.2s ease;
+    }
+
+    /* Attendance */
+    .att-list {
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .att-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    /* Voting */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .vote-btn-active {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+      box-shadow: 0 6px 16px rgba(7, 26, 52, 0.22);
+    }
+
+    .poll-bar-bg {
+      height: 11px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .poll-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .poll-row { margin-top: 14px; }
+    .poll-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* PDF Modal Viewer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 26, 52, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 920px;
+      height: 86vh;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .modal-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #525659;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(7, 26, 52, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 300;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 16px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">SP</div>
+        <div>
+          <div>PHÒNG HỌP KHÔNG GIẤY</div>
+          <div style="font-size:11px;font-weight:500;color:#93C5FD;">Xã Đoàn Song Phú • WebRTC Real-time</div>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="dot" id="rtcDot"></span>
+        <span id="rtcStatusText">Chế độ cục bộ</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero no-print">
+      <div class="hero-eyebrow">Nghị quyết 57-NQ/TW • Chuyển đổi số cơ sở</div>
+      <h1>Phòng Họp Không Giấy Trực Tiếp (RTC)</h1>
+      <p>1 máy chủ tọa phát phòng họp, gửi link/QR cho đại biểu • Phát tài liệu PDF tức thì • Điểm danh 10 giây • Biểu quyết real-time.</p>
+    </header>
+
+    <!-- Section 0: RTC Host/Client Room -->
+    <section class="section no-print">
+      <div class="card rtc-card">
+        <div class="rtc-layout">
+          <div class="rtc-info">
+            <span class="badge" id="rtcRoleBadge">Chế độ Cục bộ</span>
+            <h2 class="card-title">Kết Nối Phòng Họp Trực Tiếp</h2>
+            <p class="card-sub" id="rtcDesc">
+              Chủ tọa bấm <strong>Mở phòng Host</strong> để tạo mã QR và link mời. Đại biểu quét QR sẽ tự động đồng bộ tài liệu PDF, điểm danh và biểu quyết về máy Host.
+            </p>
+
+            <!-- Idle Controls -->
+            <div class="row-wrap" style="margin-top:14px;" id="rtcIdleControls">
+              <button type="button" class="btn btn-primary" onclick="startHostRoom()">📡 Mở phòng Host mới</button>
+              <div class="row-wrap">
+                <input id="joinCodeInput" class="form-control mono" style="width:170px;" placeholder="Mã phòng (SP27-...)" />
+                <button type="button" class="btn btn-outline" onclick="joinRoomFromInput()">🔗 Vào phòng</button>
+              </div>
+            </div>
+
+            <!-- Active Controls -->
+            <div id="rtcActiveControls" style="display:none;margin-top:12px;">
+              <div class="rtc-metrics">
+                <div class="metric-chip">Mã phòng: <strong class="mono" id="rtcRoomCode">—</strong></div>
+                <div class="metric-chip" id="rtcPeerCountWrap">Đang kết nối: <strong id="rtcPeerCount">0</strong> máy</div>
+              </div>
+
+              <div class="row-wrap" style="margin-top:12px;" id="rtcInviteWrap">
+                <input id="rtcInviteLink" class="form-control mono" style="flex:1;min-width:220px;font-size:12px;background:#F8FAFC;" type="text" readonly />
+                <button type="button" class="btn btn-primary" onclick="copyInviteLink()">📋 Copy link mời</button>
+                <button type="button" class="btn btn-outline" onclick="leaveRtcRoom()">🚪 Kết thúc</button>
+              </div>
+
+              <div class="row-wrap" style="display:none;margin-top:12px;" id="rtcClientActions">
+                <button type="button" class="btn btn-outline" onclick="reconnectClient()">🔄 Kết nối lại Host</button>
+                <button type="button" class="btn btn-outline" onclick="leaveRtcRoom()">🚪 Rời phòng</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-box" id="meetingQr" title="Quét mã QR để tham gia phòng họp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Documents & PDF Sharing -->
+    <section class="section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge">Bước 1 • Tài liệu cuộc họp</span>
+            <h2 class="card-title">Kho Tài Liệu &amp; Phát PDF Trực Tiếp</h2>
+            <p class="card-sub">Host có thể tải lên file PDF (≤ 5 MB) để bắn thẳng sang máy đại biểu qua RTC hoặc dán link Drive cho file nặng.</p>
+          </div>
+        </div>
+
+        <!-- Host Upload / Add Link Controls -->
+        <div class="doc-upload-panel no-print" id="hostDocPanel">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div class="row-wrap">
+              <label class="btn btn-primary" for="pdfFileInput" style="cursor:pointer;">
+                📤 Up PDF từ máy (≤ 5 MB)
+              </label>
+              <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handlePdfUpload(event)" />
+              <span style="font-size:12px;color:var(--ink-muted);">Tự lưu &amp; tự gửi cho đại biểu vào sau</span>
+            </div>
+          </div>
+
+          <div class="progress-bar" id="pdfProgressWrap">
+            <div class="progress-fill" id="pdfProgressFill"></div>
+          </div>
+
+          <div class="row-wrap" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+            <input id="docTitleInput" class="form-control" style="flex:1;min-width:170px;" placeholder="Tên tài liệu (VD: Dự thảo Nghị quyết T9)" />
+            <input id="docUrlInput" class="form-control" style="flex:1.4;min-width:210px;" placeholder="Dán link PDF / Google Drive..." />
+            <button type="button" class="btn btn-outline" onclick="addDocLink()">🔗 Thêm link</button>
+          </div>
+        </div>
+
+        <div id="docList"></div>
+      </div>
+    </section>
+
+    <!-- Section 2 & 3: Attendance & Live Voting -->
+    <div class="grid-main section">
+      <!-- Attendance -->
+      <section class="card">
+        <span class="badge emerald">Bước 2 • Điểm danh 10 giây</span>
+        <h2 class="card-title">Điểm Danh Đại Biểu</h2>
+        <p class="card-sub">Thông tin điểm danh được gửi trực tiếp về máy Chủ tọa.</p>
+
+        <form id="attForm" style="margin-top:14px;" class="no-print">
+          <div class="form-group">
+            <label class="form-label" for="attName">Họ và tên</label>
+            <input id="attName" class="form-control" type="text" required placeholder="VD: Nguyễn Văn A" />
+          </div>
+          <div class="row-wrap" style="gap:10px;">
+            <div class="form-group" style="flex:1;min-width:160px;">
+              <label class="form-label" for="attUnit">Chi đoàn / Đơn vị</label>
+              <select id="attUnit" class="form-control">
+                <option>BCH Xã đoàn Song Phú</option>
+                <option>Chi đoàn Ấp Phú Ninh</option>
+                <option>Chi đoàn Ấp Phú Mỹ</option>
+                <option>Chi đoàn Ấp Phú Hữu</option>
+                <option>Chi đoàn Trường THCS Song Phú</option>
+                <option>Chi đoàn Công an xã</option>
+                <option>Đại biểu khách mời</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1;min-width:140px;">
+              <label class="form-label" for="attStatus">Trạng thái</label>
+              <select id="attStatus" class="form-control">
+                <option value="Có mặt">Có mặt trực tiếp</option>
+                <option value="Vắng có phép">Vắng có phép</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-emerald" style="width:100%;">✅ Xác nhận Điểm danh</button>
+        </form>
+
+        <div class="row-wrap" style="justify-content:space-between;margin-top:16px;">
+          <strong style="font-size:13.5px;color:var(--navy);">Đã điểm danh: <span id="attCount">0</span> đ/c</strong>
+          <button type="button" class="btn btn-outline btn-sm no-print" onclick="exportAttendanceCSV()">⬇️ Xuất CSV</button>
+        </div>
+        <div class="att-list" id="attList"></div>
+      </section>
+
+      <!-- Live Voting -->
+      <section class="card">
+        <span class="badge amber">Bước 3 • Biểu quyết trực tuyến</span>
+        <h2 class="card-title">Biểu Quyết Nghị Quyết BCH</h2>
+        <p class="card-sub">Mỗi thiết bị tính 1 phiếu cho mỗi nội dung (bấm lại để thay đổi lựa chọn).</p>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="pollSelect">Nội dung đang biểu quyết</label>
+          <select id="pollSelect" class="form-control"></select>
+        </div>
+
+        <div id="hostAddPollWrap" class="row-wrap no-print" style="margin-bottom:12px;">
+          <input id="newPollInput" class="form-control" style="flex:1;min-width:190px;" placeholder="Thêm nhanh nội dung biểu quyết mới..." />
+          <button type="button" class="btn btn-outline" onclick="addNewPoll()">➕ Thêm</button>
+        </div>
+
+        <div class="vote-grid no-print">
+          <button type="button" id="btnVoteYes" class="btn btn-emerald" onclick="castVote('yes')">👍 Tán thành</button>
+          <button type="button" id="btnVoteNo" class="btn btn-red" onclick="castVote('no')">👎 Không</button>
+          <button type="button" id="btnVoteOther" class="btn btn-outline" onclick="castVote('other')">💬 Ý kiến khác</button>
+        </div>
+
+        <div class="poll-row">
+          <div class="poll-row-head">
+            <span>Tán thành</span>
+            <span id="vYesLbl">0 (0%)</span>
+          </div>
+          <div class="poll-bar-bg"><div id="vYesBar" class="poll-bar-fill" style="width:0%;background:var(--emerald);"></div></div>
+        </div>
+
+        <div class="poll-row">
+          <div class="poll-row-head">
+            <span>Không tán thành</span>
+            <span id="vNoLbl">0 (0%)</span>
+          </div>
+          <div class="poll-bar-bg"><div id="vNoBar" class="poll-bar-fill" style="width:0%;background:var(--red);"></div></div>
+        </div>
+
+        <div class="poll-row">
+          <div class="poll-row-head">
+            <span>Ý kiến khác</span>
+            <span id="vOtherLbl">0 (0%)</span>
+          </div>
+          <div class="poll-bar-bg"><div id="vOtherBar" class="poll-bar-fill" style="width:0%;background:var(--amber);"></div></div>
+        </div>
+
+        <div class="row-wrap" style="justify-content:space-between;margin-top:18px;">
+          <span style="font-size:13px;color:var(--ink-muted);">Tổng số phiếu: <strong style="color:var(--navy);" id="vTotal">0</strong></span>
+          <div class="row-wrap no-print">
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportVotesCSV()">⬇️ Xuất Biên bản</button>
+            <button type="button" id="btnResetVotes" class="btn btn-outline btn-sm" onclick="resetVotes()">🔄 Làm mới phiếu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <strong>Phòng Họp Không Giấy • Xã Đoàn Song Phú • Tỉnh Vĩnh Long</strong><br />
+      Vận hành trực tiếp trên trình duyệt qua WebRTC (không cần máy chủ trung gian)
+    </footer>
+  </main>
+
+  <!-- Inline PDF Viewer Modal -->
+  <div class="modal-backdrop" id="pdfModal" onclick="if(event.target===this) closePdfModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong style="font-size:14px;color:var(--navy);" id="pdfModalTitle">Xem tài liệu PDF</strong>
+        <div class="row-wrap">
+          <a id="pdfModalDownload" class="btn btn-primary btn-sm" download>⬇️ Tải về</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closePdfModal()">✕ Đóng</button>
+        </div>
+      </div>
+      <iframe id="pdfModalFrame" class="modal-frame" title="PDF Viewer"></iframe>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+    const MAX_PDF_BYTES = 5 * 1024 * 1024; // 5 MB safe threshold for WebRTC star broadcast
+    const CHUNK_SIZE = 24 * 1024; // 24 KB base64/binary-safe chunks
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function getClientId() {
+      let id = localStorage.getItem("sp_rtc_client_id");
+      if (!id) {
+        id = "dev-" + Math.random().toString(36).slice(2, 10) + "-" + Date.now().toString(36);
+        localStorage.setItem("sp_rtc_client_id", id);
+      }
+      return id;
+    }
+    const CLIENT_ID = getClientId();
+
+    const DEFAULT_POLLS = [
+      { id: "p1", title: "Thông qua Kế hoạch Phòng họp không giấy 100%" },
+      { id: "p2", title: "Phê duyệt Chương trình công tác tháng & phân công nhiệm vụ" },
+      { id: "p3", title: "Thống nhất phương án triển khai mô hình Chuyển đổi số" }
+    ];
+
+    function createDefaultState() {
+      return {
+        attendees: [],
+        polls: DEFAULT_POLLS.slice(),
+        activePollId: "p1",
+        votesByPoll: { p1: {}, p2: {}, p3: {} },
+        // docs: [{ id, title, kind: 'pdf'|'link', size?, url?, time }]
+        docs: []
+      };
+    }
+
+    let state = createDefaultState();
+    let rtcMode = "local"; // "local" | "host" | "client"
+    let roomId = "";
+    let peer = null;
+    let hostConnections = [];
+    let clientConn = null;
+    let reconnectTimer = null;
+
+    // In-memory Blob URLs for PDFs (keyed by doc.id)
+    const pdfBlobUrls = new Map();
+    // Incoming chunked PDF assembly on Client
+    const incomingFiles = new Map();
+
+    const PEER_CONFIG = {
+      debug: 1,
+      config: {
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" },
+          { urls: "stun:stun2.l.google.com:19302" }
+        ]
+      }
+    };
+
+    // IndexedDB helper for Host PDF persistence across F5
+    function openFileDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("sp_meeting_files_db", 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("pdfs")) db.createObjectStore("pdfs", { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePdfToDB(docId, fileName, buffer) {
+      try {
+        const db = await openFileDB();
+        const tx = db.transaction("pdfs", "readwrite");
+        tx.objectStore("pdfs").put({ id: docId, fileName, buffer });
+      } catch {}
+    }
+
+    async function getPdfFromDB(docId) {
+      try {
+        const db = await openFileDB();
+        return await new Promise((resolve) => {
+          const req = db.transaction("pdfs", "readonly").objectStore("pdfs").get(docId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function deletePdfFromDB(docId) {
+      try {
+        const db = await openFileDB();
+        db.transaction("pdfs", "readwrite").objectStore("pdfs").delete(docId);
+      } catch {}
+    }
+
+    function storageKey() {
+      return rtcMode === "host" && roomId ? "sp_rtc_host_v3_" + roomId : "sp_meeting_local_v3";
+    }
+
+    function saveState() {
+      if (rtcMode === "client") return;
+      localStorage.setItem(storageKey(), JSON.stringify(state));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(storageKey());
+      if (!raw) {
+        state = createDefaultState();
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        state = {
+          attendees: Array.isArray(parsed.attendees) ? parsed.attendees : [],
+          polls: Array.isArray(parsed.polls) && parsed.polls.length ? parsed.polls : DEFAULT_POLLS.slice(),
+          activePollId: parsed.activePollId || "p1",
+          votesByPoll: parsed.votesByPoll || {},
+          docs: Array.isArray(parsed.docs) ? parsed.docs : []
+        };
+      } catch {
+        state = createDefaultState();
+      }
+    }
+
+    function setRtcStatus(statusType, text) {
+      const dot = document.getElementById("rtcDot");
+      dot.className = "dot " + (statusType || "");
+      document.getElementById("rtcStatusText").textContent = text;
+    }
+
+    function renderQr(url) {
+      const box = document.getElementById("meetingQr");
+      box.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, { text: url, width: 118, height: 118, colorDark: "#071A34", colorLight: "#ffffff" });
+      } else {
+        box.innerHTML = `<span style="font-size:11px;color:var(--ink-muted);text-align:center;">QR sẵn sàng khi có mạng</span>`;
+      }
+    }
+
+    function getInviteUrl(id) {
+      const u = new URL(window.location.href);
+      u.searchParams.set("room", id);
+      u.searchParams.delete("host");
+      return u.toString();
+    }
+
+    function updateRtcUI() {
+      const badge = document.getElementById("rtcRoleBadge");
+      const idle = document.getElementById("rtcIdleControls");
+      const active = document.getElementById("rtcActiveControls");
+      const inviteWrap = document.getElementById("rtcInviteWrap");
+      const clientActions = document.getElementById("rtcClientActions");
+      const peerCountWrap = document.getElementById("rtcPeerCountWrap");
+      const hostAddPollWrap = document.getElementById("hostAddPollWrap");
+      const hostDocPanel = document.getElementById("hostDocPanel");
+      const btnResetVotes = document.getElementById("btnResetVotes");
+
+      if (rtcMode === "local") {
+        badge.textContent = "Chế độ Cục bộ";
+        badge.className = "badge";
+        idle.style.display = "flex";
+        active.style.display = "none";
+        hostAddPollWrap.style.display = "flex";
+        hostDocPanel.style.display = "block";
+        btnResetVotes.style.display = "inline-flex";
+        renderQr(window.location.href);
+      } else if (rtcMode === "host") {
+        badge.textContent = "MÁY CHỦ TỌA (HOST)";
+        badge.className = "badge emerald";
+        idle.style.display = "none";
+        active.style.display = "block";
+        inviteWrap.style.display = "flex";
+        clientActions.style.display = "none";
+        peerCountWrap.style.display = "inline-block";
+        hostAddPollWrap.style.display = "flex";
+        hostDocPanel.style.display = "block";
+        btnResetVotes.style.display = "inline-flex";
+        const inviteUrl = getInviteUrl(roomId);
+        document.getElementById("rtcRoomCode").textContent = roomId;
+        document.getElementById("rtcInviteLink").value = inviteUrl;
+        document.getElementById("rtcPeerCount").textContent = hostConnections.filter(c => c.open).length;
+        renderQr(inviteUrl);
+      } else {
+        badge.textContent = "ĐẠI BIỂU (CLIENT)";
+        badge.className = "badge amber";
+        idle.style.display = "none";
+        active.style.display = "block";
+        inviteWrap.style.display = "none";
+        clientActions.style.display = "flex";
+        peerCountWrap.style.display = "none";
+        hostAddPollWrap.style.display = "none";
+        hostDocPanel.style.display = "none";
+        btnResetVotes.style.display = "none";
+        document.getElementById("rtcRoomCode").textContent = roomId;
+        renderQr(getInviteUrl(roomId));
+      }
+    }
+
+    function broadcastSync() {
+      if (rtcMode !== "host") return;
+      const msg = { type: "SYNC", state };
+      hostConnections = hostConnections.filter(c => c.open);
+      hostConnections.forEach(c => {
+        try { c.send(msg); } catch {}
+      });
+      document.getElementById("rtcPeerCount").textContent = hostConnections.length;
+    }
+
+    // Send a single PDF from Host IndexedDB to one connection (in chunks)
+    async function sendPdfToConn(conn, doc) {
+      if (!conn || !conn.open) return;
+      const record = await getPdfFromDB(doc.id);
+      if (!record || !record.buffer) return;
+      const bytes = new Uint8Array(record.buffer);
+      const totalChunks = Math.ceil(bytes.length / CHUNK_SIZE);
+      try {
+        conn.send({
+          type: "PDF_START",
+          docId: doc.id,
+          title: doc.title,
+          totalChunks,
+          size: bytes.length
+        });
+        for (let i = 0; i < totalChunks; i++) {
+          const slice = bytes.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+          // Convert chunk to base64 for reliable JSON/PeerJS transport across browsers
+          let bin = "";
+          for (let j = 0; j < slice.length; j++) bin += String.fromCharCode(slice[j]);
+          conn.send({
+            type: "PDF_CHUNK",
+            docId: doc.id,
+            index: i,
+            data: btoa(bin)
+          });
+        }
+        conn.send({ type: "PDF_END", docId: doc.id });
+      } catch {}
+    }
+
+    async function broadcastAllPdfsToConn(conn) {
+      const pdfDocs = state.docs.filter(d => d.kind === "pdf");
+      for (const d of pdfDocs) {
+        await sendPdfToConn(conn, d);
+      }
+    }
+
+    function generateRoomId() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "SP27-";
+      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function destroyPeer() {
+      if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+      if (clientConn) { try { clientConn.close(); } catch {} clientConn = null; }
+      hostConnections.forEach(c => { try { c.close(); } catch {} });
+      hostConnections = [];
+      if (peer) { try { peer.destroy(); } catch {} peer = null; }
+    }
+
+    async function restoreHostPdfBlobs() {
+      for (const d of state.docs) {
+        if (d.kind === "pdf" && !pdfBlobUrls.has(d.id)) {
+          const rec = await getPdfFromDB(d.id);
+          if (rec && rec.buffer) {
+            const blob = new Blob([rec.buffer], { type: "application/pdf" });
+            pdfBlobUrls.set(d.id, URL.createObjectURL(blob));
+          }
+        }
+      }
+      renderDocs();
+    }
+
+    function startHostRoom(existingRoomId) {
+      if (typeof Peer === "undefined") {
+        showToast("Không tải được thư viện PeerJS (cần kết nối mạng).");
+        return;
+      }
+      destroyPeer();
+      rtcMode = "host";
+      roomId = existingRoomId || generateRoomId();
+
+      const u = new URL(window.location.href);
+      u.searchParams.set("room", roomId);
+      u.searchParams.set("host", "1");
+      history.replaceState(null, "", u.toString());
+
+      loadState();
+      renderAll();
+      restoreHostPdfBlobs();
+      updateRtcUI();
+      setRtcStatus("connecting", "Đang khởi tạo phòng Host...");
+
+      peer = new Peer(roomId, PEER_CONFIG);
+
+      peer.on("open", (id) => {
+        setRtcStatus("online", `Đang phát trực tiếp (${id})`);
+        showToast("Đã mở phòng họp Host! Chiếu QR cho đại biểu quét.");
+        updateRtcUI();
+      });
+
+      peer.on("connection", (conn) => {
+        conn.on("open", () => {
+          hostConnections.push(conn);
+          updateRtcUI();
+          conn.send({ type: "SYNC", state });
+          broadcastAllPdfsToConn(conn);
+        });
+
+        conn.on("data", (data) => {
+          if (!data || typeof data !== "object") return;
+          if (data.type === "ATTENDANCE" && data.payload) {
+            upsertAttendance(data.payload);
+            saveState();
+            renderAll();
+            broadcastSync();
+          } else if (data.type === "VOTE" && data.payload) {
+            applyVote(data.payload.pollId, data.payload.clientId, data.payload.choice);
+            saveState();
+            renderAll();
+            broadcastSync();
+          }
+        });
+
+        conn.on("close", () => {
+          hostConnections = hostConnections.filter(c => c !== conn && c.open);
+          updateRtcUI();
+        });
+      });
+
+      peer.on("error", (err) => {
+        setRtcStatus("offline", "Lỗi phòng Host: " + (err.type || err.message));
+        showToast("Lỗi RTC Host: " + (err.type || "Mất kết nối"));
+      });
+    }
+
+    function connectAsClient(targetRoomId) {
+      if (typeof Peer === "undefined") {
+        showToast("Không tải được thư viện PeerJS (cần kết nối mạng).");
+        return;
+      }
+      destroyPeer();
+      rtcMode = "client";
+      roomId = targetRoomId.trim().toUpperCase();
+
+      const u = new URL(window.location.href);
+      u.searchParams.set("room", roomId);
+      u.searchParams.delete("host");
+      history.replaceState(null, "", u.toString());
+
+      updateRtcUI();
+      setRtcStatus("connecting", `Đang kết nối Host (${roomId})...`);
+
+      peer = new Peer(undefined, PEER_CONFIG);
+      peer.on("open", () => openClientDataChannel());
+      peer.on("error", (err) => {
+        setRtcStatus("offline", "Không tìm thấy phòng (" + (err.type || "error") + ")");
+      });
+    }
+
+    function openClientDataChannel() {
+      if (!peer || peer.destroyed) return;
+      clientConn = peer.connect(roomId, { reliable: true });
+
+      clientConn.on("open", () => {
+        setRtcStatus("online", `Đã vào phòng ${roomId} (Real-time)`);
+        showToast("Đã kết nối phòng họp trực tiếp!");
+      });
+
+      clientConn.on("data", (data) => {
+        if (!data || typeof data !== "object") return;
+        if (data.type === "SYNC" && data.state) {
+          state = data.state;
+          renderAll();
+        } else if (data.type === "PDF_START") {
+          incomingFiles.set(data.docId, {
+            title: data.title,
+            totalChunks: data.totalChunks,
+            chunks: new Array(data.totalChunks),
+            received: 0
+          });
+        } else if (data.type === "PDF_CHUNK") {
+          const entry = incomingFiles.get(data.docId);
+          if (entry && entry.chunks[data.index] === undefined) {
+            entry.chunks[data.index] = data.data;
+            entry.received += 1;
+          }
+        } else if (data.type === "PDF_END") {
+          const entry = incomingFiles.get(data.docId);
+          if (entry && entry.received === entry.totalChunks) {
+            const byteArrays = entry.chunks.map(b64 => {
+              const bin = atob(b64);
+              const arr = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+              return arr;
+            });
+            const blob = new Blob(byteArrays, { type: "application/pdf" });
+            if (pdfBlobUrls.has(data.docId)) URL.revokeObjectURL(pdfBlobUrls.get(data.docId));
+            pdfBlobUrls.set(data.docId, URL.createObjectURL(blob));
+            incomingFiles.delete(data.docId);
+            renderDocs();
+            showToast("Đã nhận tài liệu PDF: " + entry.title);
+          }
+        }
+      });
+
+      clientConn.on("close", () => {
+        setRtcStatus("connecting", "Đang kết nối lại Host...");
+        reconnectTimer = setTimeout(() => {
+          if (rtcMode === "client") openClientDataChannel();
+        }, 2500);
+      });
+    }
+
+    function reconnectClient() {
+      if (rtcMode !== "client" || !roomId) return;
+      connectAsClient(roomId);
+    }
+
+    function joinRoomFromInput() {
+      const val = document.getElementById("joinCodeInput").value.trim();
+      if (!val) {
+        showToast("Vui lòng nhập mã phòng!");
+        return;
+      }
+      connectAsClient(val);
+    }
+
+    function leaveRtcRoom() {
+      destroyPeer();
+      rtcMode = "local";
+      roomId = "";
+      const u = new URL(window.location.href);
+      u.searchParams.delete("room");
+      u.searchParams.delete("host");
+      history.replaceState(null, "", u.toString());
+      loadState();
+      renderAll();
+      restoreHostPdfBlobs();
+      updateRtcUI();
+      setRtcStatus("", "Chế độ cục bộ");
+      showToast("Đã thoát phòng họp RTC");
+    }
+
+    function copyInviteLink() {
+      const input = document.getElementById("rtcInviteLink");
+      navigator.clipboard?.writeText(input.value).then(() => {
+        showToast("Đã copy link mời họp!");
+      }).catch(() => {
+        input.select();
+        document.execCommand("copy");
+        showToast("Đã copy link mời họp!");
+      });
+    }
+
+    // Documents & PDF Upload
+    async function handlePdfUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        showToast("Vui lòng chọn đúng file định dạng .pdf");
+        return;
+      }
+      if (file.size > MAX_PDF_BYTES) {
+        showToast(`File ${formatBytes(file.size)} vượt quá 5 MB. Hãy up lên Drive rồi dán link!`);
+        return;
+      }
+
+      const barWrap = document.getElementById("pdfProgressWrap");
+      const barFill = document.getElementById("pdfProgressFill");
+      barWrap.style.display = "block";
+      barFill.style.width = "30%";
+
+      const buffer = await file.arrayBuffer();
+      const docId = "pdf-" + Date.now();
+      const doc = {
+        id: docId,
+        title: file.name,
+        kind: "pdf",
+        size: file.size,
+        time: new Date().toTimeString().slice(0, 5)
+      };
+
+      await savePdfToDB(docId, file.name, buffer);
+      const blob = new Blob([buffer], { type: "application/pdf" });
+      pdfBlobUrls.set(docId, URL.createObjectURL(blob));
+
+      state.docs.unshift(doc);
+      saveState();
+      renderDocs();
+      broadcastSync();
+
+      barFill.style.width = "70%";
+      if (rtcMode === "host") {
+        for (const conn of hostConnections) {
+          if (conn.open) await sendPdfToConn(conn, doc);
+        }
+      }
+      barFill.style.width = "100%";
+      setTimeout(() => { barWrap.style.display = "none"; barFill.style.width = "0%"; }, 600);
+      showToast("Đã thêm & phát PDF: " + file.name);
+    }
+
+    function addDocLink() {
+      const titleEl = document.getElementById("docTitleInput");
+      const urlEl = document.getElementById("docUrlInput");
+      const title = titleEl.value.trim();
+      const url = urlEl.value.trim();
+      if (!title || !url) {
+        showToast("Nhập đủ tên tài liệu và đường link!");
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) {
+        showToast("Link cần bắt đầu bằng http:// hoặc https://");
+        return;
+      }
+      state.docs.unshift({
+        id: "lnk-" + Date.now(),
+        title,
+        kind: "link",
+        url,
+        time: new Date().toTimeString().slice(0, 5)
+      });
+      titleEl.value = "";
+      urlEl.value = "";
+      saveState();
+      renderDocs();
+      broadcastSync();
+      showToast("Đã thêm link tài liệu!");
+    }
+
+    function removeDoc(docId) {
+      if (rtcMode === "client") return;
+      state.docs = state.docs.filter(d => d.id !== docId);
+      if (pdfBlobUrls.has(docId)) {
+        URL.revokeObjectURL(pdfBlobUrls.get(docId));
+        pdfBlobUrls.delete(docId);
+      }
+      deletePdfFromDB(docId);
+      saveState();
+      renderDocs();
+      broadcastSync();
+      showToast("Đã xóa tài liệu khỏi phiên họp");
+    }
+
+    function openPdfModal(docId, title) {
+      const blobUrl = pdfBlobUrls.get(docId);
+      if (!blobUrl) {
+        showToast("File PDF đang được truyền từ Host, vui lòng đợi vài giây...");
+        return;
+      }
+      document.getElementById("pdfModalTitle").textContent = title;
+      document.getElementById("pdfModalFrame").src = blobUrl;
+      const dl = document.getElementById("pdfModalDownload");
+      dl.href = blobUrl;
+      dl.download = title.endsWith(".pdf") ? title : title + ".pdf";
+      document.getElementById("pdfModal").classList.add("open");
+    }
+
+    function closePdfModal() {
+      document.getElementById("pdfModal").classList.remove("open");
+      document.getElementById("pdfModalFrame").src = "about:blank";
+    }
+
+    function renderDocs() {
+      const list = document.getElementById("docList");
+      list.innerHTML = "";
+      if (!state.docs.length) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--ink-muted);padding:8px 2px;">Chưa có tài liệu nào trong kỳ họp. Host có thể up PDF hoặc dán link Drive ở trên.</div>`;
+        return;
+      }
+
+      state.docs.forEach(d => {
+        const row = document.createElement("div");
+        row.className = "doc-item";
+        const isPdf = d.kind === "pdf";
+        const hasBlob = isPdf && pdfBlobUrls.has(d.id);
+        const meta = isPdf
+          ? `PDF trực tiếp • ${formatBytes(d.size)} • ${d.time}`
+          : `Liên kết ngoài • ${d.time}`;
+
+        let actions = "";
+        if (isPdf) {
+          if (hasBlob) {
+            actions += `<button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('${escapeHtml(d.id)}','${escapeHtml(d.title)}')">👁️ Xem PDF</button>`;
+            actions += `<a href="${pdfBlobUrls.get(d.id)}" download="${escapeHtml(d.title)}" class="btn btn-outline btn-sm">⬇️ Tải</a>`;
+          } else {
+            actions += `<span class="badge amber">⏳ Đang nhận từ Host...</span>`;
+          }
+        } else {
+          actions += `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗️ Mở link</a>`;
+        }
+
+        if (rtcMode !== "client") {
+          actions += `<button type="button" class="btn btn-outline btn-sm" onclick="removeDoc('${escapeHtml(d.id)}')" title="Xóa tài liệu">🗑️</button>`;
+        }
+
+        row.innerHTML = `
+          <div style="min-width:0;flex:1;">
+            <div class="doc-title">${isPdf ? "📕" : "🔗"} ${escapeHtml(d.title)}</div>
+            <div class="doc-meta">${escapeHtml(meta)}</div>
+          </div>
+          <div class="row-wrap no-print">${actions}</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // Attendance
+    function upsertAttendance(entry) {
+      const clean = {
+        clientId: entry.clientId || ("manual-" + Date.now()),
+        name: String(entry.name || "").trim(),
+        unit: String(entry.unit || ""),
+        status: String(entry.status || "Có mặt"),
+        time: String(entry.time || new Date().toTimeString().slice(0, 5))
+      };
+      if (!clean.name) return;
+      const idx = entry.clientId ? state.attendees.findIndex(a => a.clientId === entry.clientId) : -1;
+      if (idx >= 0) state.attendees[idx] = clean;
+      else state.attendees.push(clean);
+    }
+
+    function renderAttendance() {
+      document.getElementById("attCount").textContent = state.attendees.length;
+      const list = document.getElementById("attList");
+      list.innerHTML = "";
+      if (!state.attendees.length) {
+        list.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);padding:8px 0;">Chưa có đại biểu điểm danh.</div>`;
+        return;
+      }
+      state.attendees.slice().reverse().forEach(a => {
+        const div = document.createElement("div");
+        div.className = "att-row";
+        div.innerHTML = `
+          <div><strong>${escapeHtml(a.name)}</strong><div style="font-size:11.5px;color:var(--ink-muted);">${escapeHtml(a.unit)} • ${escapeHtml(a.time)}</div></div>
+          <span class="badge ${a.status === "Có mặt" ? "emerald" : "amber"}">${escapeHtml(a.status)}</span>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("attForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("attName").value.trim();
+      if (!name) return;
+      const payload = {
+        clientId: rtcMode === "host" ? ("host-" + Date.now()) : CLIENT_ID,
+        name,
+        unit: document.getElementById("attUnit").value,
+        status: document.getElementById("attStatus").value,
+        time: new Date().toTimeString().slice(0, 5)
+      };
+
+      if (rtcMode === "client") {
+        if (!clientConn || !clientConn.open) {
+          showToast("Chưa kết nối được với máy Host!");
+          return;
+        }
+        clientConn.send({ type: "ATTENDANCE", payload });
+        showToast("Đã gửi điểm danh tới máy Host!");
+      } else {
+        upsertAttendance(payload);
+        saveState();
+        renderAttendance();
+        broadcastSync();
+        showToast("Đã điểm danh thành công!");
+      }
+      document.getElementById("attName").value = "";
+    });
+
+    function exportAttendanceCSV() {
+      const rows = [["Ho ten", "Don vi", "Trang thai", "Gio"]].concat(
+        state.attendees.map(a => [a.name, a.unit, a.status, a.time])
+      );
+      downloadCSV(rows, "diem-danh-hop-khong-giay.csv");
+    }
+
+    // Voting
+    function renderPollsSelect() {
+      const sel = document.getElementById("pollSelect");
+      const currentVal = state.activePollId || (state.polls[0] && state.polls[0].id) || "p1";
+      sel.innerHTML = "";
+      state.polls.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.title;
+        sel.appendChild(opt);
+      });
+      sel.value = currentVal;
+    }
+
+    function applyVote(pollId, voterId, choice) {
+      if (!["yes", "no", "other"].includes(choice)) return;
+      if (!state.votesByPoll[pollId]) state.votesByPoll[pollId] = {};
+      state.votesByPoll[pollId][voterId] = choice;
+    }
+
+    function countVotes(pollId) {
+      const map = state.votesByPoll[pollId] || {};
+      const res = { yes: 0, no: 0, other: 0 };
+      Object.values(map).forEach(v => {
+        if (res[v] !== undefined) res[v] += 1;
+      });
+      return res;
+    }
+
+    function renderVotes() {
+      const key = document.getElementById("pollSelect").value || state.activePollId;
+      const v = countVotes(key);
+      const total = v.yes + v.no + v.other;
+      const pct = (n) => total ? Math.round((n / total) * 100) : 0;
+
+      document.getElementById("vYesLbl").textContent = `${v.yes} (${pct(v.yes)}%)`;
+      document.getElementById("vYesBar").style.width = pct(v.yes) + "%";
+
+      document.getElementById("vNoLbl").textContent = `${v.no} (${pct(v.no)}%)`;
+      document.getElementById("vNoBar").style.width = pct(v.no) + "%";
+
+      document.getElementById("vOtherLbl").textContent = `${v.other} (${pct(v.other)}%)`;
+      document.getElementById("vOtherBar").style.width = pct(v.other) + "%";
+
+      document.getElementById("vTotal").textContent = total;
+
+      const myChoice = (state.votesByPoll[key] || {})[CLIENT_ID];
+      document.getElementById("btnVoteYes").classList.toggle("vote-btn-active", myChoice === "yes");
+      document.getElementById("btnVoteNo").classList.toggle("vote-btn-active", myChoice === "no");
+      document.getElementById("btnVoteOther").classList.toggle("vote-btn-active", myChoice === "other");
+    }
+
+    function castVote(choice) {
+      const pollId = document.getElementById("pollSelect").value;
+      if (rtcMode === "client") {
+        if (!clientConn || !clientConn.open) {
+          showToast("Chưa kết nối được với máy Host!");
+          return;
+        }
+        clientConn.send({ type: "VOTE", payload: { pollId, clientId: CLIENT_ID, choice } });
+        showToast("Đã gửi phiếu biểu quyết tới Host!");
+      } else {
+        applyVote(pollId, CLIENT_ID, choice);
+        saveState();
+        renderVotes();
+        broadcastSync();
+        showToast("Đã ghi nhận phiếu biểu quyết!");
+      }
+    }
+
+    function resetVotes() {
+      if (rtcMode === "client") return;
+      const pollId = document.getElementById("pollSelect").value;
+      state.votesByPoll[pollId] = {};
+      saveState();
+      renderVotes();
+      broadcastSync();
+      showToast("Đã làm mới kết quả biểu quyết");
+    }
+
+    function addNewPoll() {
+      if (rtcMode === "client") return;
+      const input = document.getElementById("newPollInput");
+      const title = input.value.trim();
+      if (!title) return;
+      const id = "p" + Date.now();
+      state.polls.push({ id, title });
+      state.votesByPoll[id] = {};
+      state.activePollId = id;
+      input.value = "";
+      saveState();
+      renderAll();
+      broadcastSync();
+      showToast("Đã thêm nội dung biểu quyết mới!");
+    }
+
+    function exportVotesCSV() {
+      const rows = [["Ma noi dung", "Noi dung bieu quyet", "Tan thanh", "Khong tan thanh", "Y kien khac", "Tong phieu"]];
+      state.polls.forEach(p => {
+        const c = countVotes(p.id);
+        rows.push([p.id, p.title, c.yes, c.no, c.other, c.yes + c.no + c.other]);
+      });
+      downloadCSV(rows, "bieu-quyet-hop-khong-giay.csv");
+    }
+
+    function downloadCSV(rows, filename) {
+      const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("pollSelect").addEventListener("change", (e) => {
+      if (rtcMode !== "client") {
+        state.activePollId = e.target.value;
+        saveState();
+        broadcastSync();
+      }
+      renderVotes();
+    });
+
+    function renderAll() {
+      renderDocs();
+      renderAttendance();
+      renderPollsSelect();
+      renderVotes();
+    }
+
+    (function boot() {
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get("room");
+      const isHost = params.get("host") === "1";
+
+      if (urlRoom && isHost) {
+        startHostRoom(urlRoom);
+      } else if (urlRoom) {
+        loadState();
+        renderAll();
+        connectAsClient(urlRoom);
+      } else {
+        loadState();
+        renderAll();
+        restoreHostPdfBlobs();
+        updateRtcUI();
+      }
+    })();
+  </script>
+</body>
+</html>
