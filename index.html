@@ -635,8 +635,93 @@
       padding: 16px;
     }
 
+    /* Mobile Bottom Navigation Bar */
+    .mobile-nav {
+      display: none;
+    }
+
+    .att-done-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-soft);
+      border: 1px solid #A7F3D0;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: #065F46;
+    }
+    .att-done-box.show { display: flex; }
+
+    #secDocs, #secAtt, #secVote, #secHand {
+      scroll-margin-top: 78px;
+    }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: 88px; }
+      .container { padding: 0 12px; }
+      .card { padding: 16px; border-radius: 16px; }
+      .hero { padding: 18px 16px; border-radius: 16px; margin-top: 12px; }
+      .form-control { font-size: 16px; padding: 11px 12px; }
+      .btn { min-height: 44px; }
+      .btn-sm { min-height: 36px; padding: 6px 10px; }
+
+      .vote-grid .btn {
+        min-height: 58px;
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 6px;
+        font-size: 12.5px;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      /* On mobile client mode, hide Hero & duplicate QR so tools appear immediately */
+      body.is-client .hero { display: none; }
+      body.is-client .qr-box { display: none; }
+      body.is-client #rtcDesc { display: none; }
+      body.is-client .rtc-card { padding: 14px; }
+
+      .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      }
+
+      .mobile-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 4px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .mobile-nav-btn span.ico { font-size: 18px; line-height: 1.1; }
+      .mobile-nav-btn:active { background: var(--blue-soft); color: var(--blue); }
+    }
+
     @media print {
-      .no-print, .topbar, .toast, .present-overlay { display: none !important; }
+      .no-print, .topbar, .toast, .present-overlay, .mobile-nav { display: none !important; }
       body { background: #fff; padding: 0; }
       .modal-backdrop.open {
         position: static;
@@ -734,7 +819,7 @@
     </section>
 
     <!-- Section 1: Documents & PDF Sharing -->
-    <section class="section no-print">
+    <section class="section no-print" id="secDocs">
       <div class="card">
         <div class="card-header">
           <div>
@@ -773,10 +858,18 @@
     <!-- Section 2 & 3: Attendance & Live Voting -->
     <div class="grid-main section no-print">
       <!-- Attendance -->
-      <section class="card">
+      <section class="card" id="secAtt">
         <span class="badge emerald">Bước 2 • Điểm danh 10 giây</span>
         <h2 class="card-title">Điểm Danh Đại Biểu</h2>
         <p class="card-sub">Tự động lưu tên thiết bị để dùng khi giơ tay phát biểu &amp; gửi góp ý.</p>
+
+        <div class="att-done-box" id="attDoneBox">
+          <div>
+            <div>✅ <strong>Đã điểm danh:</strong> <span id="attDoneName">—</span></div>
+            <div style="font-size:12px;opacity:0.85;" id="attDoneMeta">—</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="editAttendanceForm()">✏️ Sửa</button>
+        </div>
 
         <form id="attForm" style="margin-top:14px;">
           <div class="form-group">
@@ -815,7 +908,7 @@
       </section>
 
       <!-- Live Voting -->
-      <section class="card">
+      <section class="card" id="secVote">
         <div class="card-header" style="margin-bottom:8px;">
           <div>
             <span class="badge amber">Bước 3 • Biểu quyết trực tuyến</span>
@@ -881,7 +974,7 @@
     </div>
 
     <!-- Section 4: Raise Hand & Discussion -->
-    <section class="section no-print">
+    <section class="section no-print" id="secHand">
       <div class="card">
         <div class="card-header">
           <div>
@@ -1015,11 +1108,37 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav no-print" aria-label="Điều hướng nhanh">
+    <button type="button" class="mobile-nav-btn" onclick="jumpToSection('secDocs')">
+      <span class="ico">📄</span><span>Tài liệu</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" onclick="jumpToSection('secAtt')">
+      <span class="ico">✅</span><span>Điểm danh</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" onclick="jumpToSection('secVote')">
+      <span class="ico">🗳️</span><span>Biểu quyết</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" onclick="jumpToSection('secHand')">
+      <span class="ico">✋</span><span>Giơ tay</span>
+    </button>
+  </nav>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     const MAX_PDF_BYTES = 5 * 1024 * 1024;
     const CHUNK_SIZE = 24 * 1024;
+
+    function haptic() {
+      if (navigator.vibrate) { try { navigator.vibrate(18); } catch {} }
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      haptic();
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -1237,6 +1356,7 @@
       const btnClearSpeaker = document.getElementById("btnClearSpeaker");
 
       if (rtcMode === "local") {
+        document.body.classList.remove("is-client");
         badge.textContent = "Chế độ Cục bộ";
         badge.className = "badge";
         idle.style.display = "flex";
@@ -1247,6 +1367,7 @@
         btnClearSpeaker.style.display = "inline-flex";
         renderQrTo("meetingQr", window.location.href, 118);
       } else if (rtcMode === "host") {
+        document.body.classList.remove("is-client");
         badge.textContent = "MÁY CHỦ TỌA (HOST)";
         badge.className = "badge emerald";
         idle.style.display = "none";
@@ -1264,6 +1385,7 @@
         document.getElementById("rtcPeerCount").textContent = hostConnections.filter(c => c.open).length;
         renderQrTo("meetingQr", inviteUrl, 118);
       } else {
+        document.body.classList.add("is-client");
         badge.textContent = "ĐẠI BIỂU (CLIENT)";
         badge.className = "badge amber";
         idle.style.display = "none";
@@ -1639,8 +1761,10 @@
         let actions = "";
         if (isPdf) {
           if (hasBlob) {
-            actions += `<button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('${escapeHtml(d.id)}','${escapeHtml(d.title)}')">👁️ Xem PDF</button>`;
-            actions += `<a href="${pdfBlobUrls.get(d.id)}" download="${escapeHtml(d.title)}" class="btn btn-outline btn-sm">⬇️ Tải</a>`;
+            const bUrl = pdfBlobUrls.get(d.id);
+            actions += `<button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('${escapeHtml(d.id)}','${escapeHtml(d.title)}')">👁️ Xem</button>`;
+            actions += `<a href="${bUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗️ Mở tab</a>`;
+            actions += `<a href="${bUrl}" download="${escapeHtml(d.title)}" class="btn btn-outline btn-sm">⬇️ Tải</a>`;
           } else {
             actions += `<span class="badge amber">⏳ Đang nhận từ Host...</span>`;
           }
@@ -1677,9 +1801,33 @@
       else state.attendees.push(clean);
     }
 
+    let attEditing = false;
+
+    function editAttendanceForm() {
+      attEditing = true;
+      document.getElementById("attDoneBox").classList.remove("show");
+      document.getElementById("attForm").style.display = "block";
+      document.getElementById("attName").focus();
+    }
+
     function renderAttendance() {
       document.getElementById("attCount").textContent = state.attendees.length;
       document.getElementById("presentAttCount").textContent = state.attendees.length;
+
+      // If this device already checked in, show compact confirmation card on mobile/client
+      const myAtt = state.attendees.find(a => a.clientId === CLIENT_ID);
+      const doneBox = document.getElementById("attDoneBox");
+      const formEl = document.getElementById("attForm");
+      if (myAtt && !attEditing) {
+        document.getElementById("attDoneName").textContent = myAtt.name;
+        document.getElementById("attDoneMeta").textContent = `${myAtt.unit} • ${myAtt.status} • ${myAtt.time}`;
+        doneBox.classList.add("show");
+        formEl.style.display = "none";
+      } else {
+        doneBox.classList.remove("show");
+        formEl.style.display = "block";
+      }
+
       const list = document.getElementById("attList");
       list.innerHTML = "";
       if (!state.attendees.length) {
@@ -1714,13 +1862,17 @@
 
       if (rtcMode === "client") {
         if (!clientConn || !clientConn.open) { showToast("Chưa kết nối được với máy Host!"); return; }
+        attEditing = false;
         clientConn.send({ type: "ATTENDANCE", payload });
+        haptic();
         showToast("Đã gửi điểm danh tới máy Host!");
       } else {
+        attEditing = false;
         upsertAttendance(payload);
         saveState();
         renderAttendance();
         broadcastSync();
+        haptic();
         showToast("Đã điểm danh thành công!");
       }
       document.getElementById("attName").value = "";
@@ -1841,12 +1993,14 @@
       if (rtcMode === "client") {
         if (!clientConn || !clientConn.open) { showToast("Chưa kết nối được với máy Host!"); return; }
         clientConn.send({ type: "VOTE", payload: { pollId, clientId: CLIENT_ID, choice } });
+        haptic();
         showToast("Đã gửi phiếu biểu quyết tới Host!");
       } else {
         applyVote(pollId, CLIENT_ID, choice);
         saveState();
         renderVotes();
         broadcastSync();
+        haptic();
         showToast("Đã ghi nhận phiếu biểu quyết!");
       }
 
